@@ -7,6 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -q PasscodeStyler.zip
       - uses: Randomblock1/theos-action@v1
+      - name: Fix prefs linking
+        working-directory: PasscodeStyler
+        run: perl -pi -e 's/^PasscodeStylerPrefs_PRIVATE_FRAMEWORKS = Preferences/PasscodeStylerPrefs_LDFLAGS = -undefined dynamic_lookup/' passcodestylerprefs/Makefile
       - name: Build
         working-directory: PasscodeStyler
         run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
